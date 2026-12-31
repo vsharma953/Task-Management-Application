@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Login / Register -->
+  <main id="authView" class="auth" hidden>
+    <form id="authForm" class="card">
+      <h1 class="logo">TaskFlow</h1>
+      <p id="authSubtitle">Log in to manage your tasks.</p>
+      <label id="nameField" hidden>Name <input name="name" maxlength="60" autocomplete="name"></label>
+      <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      <label>Password <input name="password" type="password" required minlength="8" maxlength="72" autocomplete="current-password"></label>
+      <p id="authError" class="error" role="alert"></p>
+      <button class="btn primary" id="authSubmit">Log in</button>
+      <button type="button" class="link" id="authSwitch">New here? Create an account</button>
+    </form>
+  </main>
+
+  <!-- Dashboard -->
+  <div id="appView" hidden>
+    <header>
+      <span class="logo">TaskFlow</span>
+      <span class="user">
+        <span id="live" class="live">Offline</span>
+        <span id="userName"></span>
+        <button class="btn" id="logoutBtn">Log out</button>
+      </span>
+    </header>
+
+    <main class="wrap">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search tasks" aria-label="Search tasks">
+        <select id="priorityFilter" aria-label="Filter by priority">
+          <option value="">All priorities</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <button class="btn primary" id="newBtn">+ New task</button>
+      </div>
+      <p id="pageError" class="error" role="alert"></p>
+      <div id="progressText" class="progress-text"></div>
+      <div class="bar"><div id="progressBar"></div></div>
+      <section id="board" class="board"></section>
+    </main>
+  </div>
+
+  <!-- Create / Edit task -->
+  <dialog id="taskDialog">
+    <form id="taskForm">
+      <h2 id="dialogTitle">New task</h2>
+      <label>Title <input name="title" required maxlength="120"></label>
+      <label>Description <textarea name="description" rows="3" maxlength="1000"></textarea></label>
+      <label>Status
+        <select name="status">
+          <option value="todo">To do</option>
+          <option value="progress">In progress</option>
+          <option value="done">Done</option>
+        </select>
+      </label>
+      <label>Priority
+        <select name="priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </label>
+      <label>Due date <input name="due_date" type="date"></label>
+      <p id="taskError" class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="btn" id="cancelBtn">Cancel</button>
+        <button class="btn primary">Save task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
